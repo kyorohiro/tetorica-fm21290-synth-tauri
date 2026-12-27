@@ -28,3 +28,10 @@ cargo run --release --locked --features custom-protocol --manifest-path src-taur
 The importer records the archive and file hashes in `release.lock.json`. The smoke test opens a native window, checks the default performance in Files, and measures FM and Live FX output in a real-time audio context with muted output. The save bridge has separate JavaScript and Rust tests.
 
 See the [Synth guide](dist/synth-fm21290/README.md) and [register reference](dist/synth-fm21290/registers.md). License notices are included in the embedded release.
+
+## macOS DMG notarization
+
+Run `./deploy_mac.sh` with `APPLE_PASSWORD` set in the environment to build and notarize the signed disk images.
+Use `./deploy_mac.sh --notarize-only` to process existing signed images for the configured version without rebuilding.
+DMG submission can also use a Keychain profile set via `NOTARY_PROFILE`. Valid stapled tickets skip submission.
+Stapling updates each DMG in place. Distribute only after the signature, ticket and Gatekeeper checks pass.
